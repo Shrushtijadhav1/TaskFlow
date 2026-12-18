@@ -1,16 +1,323 @@
-# React + Vite
+# TaskFlow – Task Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+TaskFlow is a MERN stack-based task management application developed to help users organize, manage, and track their daily tasks through a simple and user-friendly dashboard.
 
-Currently, two official plugins are available:
+## 1. Project Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Managing multiple tasks can become difficult without proper organization. TaskFlow provides a centralized platform where users can create, update, delete, search, filter, and track their tasks efficiently.
 
-## React Compiler
+The application provides a dashboard to monitor task progress and helps users manage their work based on priority, status, and due dates.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 2. Objectives
 
-## Expanding the ESLint configuration
+- To develop a simple and user-friendly task management application.
+- To provide CRUD operations for managing tasks.
+- To organize tasks according to priority and status.
+- To track pending, completed, and overdue tasks.
+- To store task information securely in a MongoDB database.
+- To implement input validation and error handling.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 3. Features
+
+- **Create Tasks:** Add new tasks with title, description, priority, and due date.
+- **Edit Tasks:** Modify existing task details.
+- **Delete Tasks:** Remove tasks when they are no longer required.
+- **Task Status:** Manage tasks as Pending, In Progress, or Completed.
+- **Priority Management:** Assign Low, Medium, or High priority.
+- **Search:** Search tasks using their titles.
+- **Filters:** Filter tasks according to status and priority.
+- **Sorting:** Sort tasks by creation date, due date, and priority.
+- **Dashboard:** View total, pending, in-progress, completed, and overdue task counts.
+- **Validation:** Prevent invalid task information.
+- **Responsive Design:** Access the application through different screen sizes.
+
+## 4. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| Node.js | Backend runtime environment |
+| Express.js | Backend framework and REST API |
+| MongoDB Atlas | Cloud database |
+| Mongoose | MongoDB object modelling |
+| JavaScript | Application logic |
+| CSS | User interface styling |
+| Vite | Frontend development and build tool |
+| Git and GitHub | Version control and project hosting |
+| CodeZero | AI-assisted code review |
+
+## 5. Project Architecture
+
+TaskFlow follows the MERN stack architecture.
+
+- **Frontend:** React provides the user interface and handles user interactions.
+- **Backend:** Node.js and Express.js process API requests and application logic.
+- **Database:** MongoDB stores task information.
+- **Mongoose:** Defines the task schema and communicates with MongoDB.
+
+### Project Structure
+
+```text
+TaskFlow/
+│
+├── backend/
+│   ├── models/
+│   │   └── Task.js
+│   ├── routes/
+│   │   └── taskRoutes.js
+│   ├── server.js
+│   ├── .env
+│   ├── .env.example
+│   └── package.json
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   └── ...
+│   └── package.json
+│
+├── screenshots/
+│   ├── Dashboard.png
+│   ├── Create Task.png
+│   ├── Search n Filters.png
+│   └── TaskList.png
+│
+├── .gitignore
+└── README.md
+```
+
+## 6. Application Screenshots
+
+### Dashboard
+
+Displays the task statistics, including total tasks, pending tasks, in-progress tasks, completed tasks, and overdue tasks.
+
+![Dashboard](screenshots/Dashboard.png)
+
+### Create Task
+
+Allows users to create a task by entering its title, description, priority, status, and due date.
+
+![Create Task](screenshots/Create%20Task.png)
+
+### Task List
+
+Displays the tasks with their details and available management actions.
+
+![Task List](screenshots/TaskList.png)
+
+### Search and Filters
+
+Allows users to search and filter tasks according to their requirements.
+
+![Search and Filters](screenshots/Search%20n%20Filters.png)
+
+## 7. Installation and Setup
+
+Follow these steps to run TaskFlow locally.
+
+### Prerequisites
+
+- Node.js and npm
+- MongoDB Atlas account
+- Git
+- Visual Studio Code
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Shrushtijadhav1/TaskFlow.git
+```
+
+Navigate to the project folder:
+
+```bash
+cd TaskFlow
+```
+
+### Step 2: Backend Setup
+
+Navigate to the backend folder:
+
+```bash
+cd backend
+```
+
+Install the dependencies:
+
+```bash
+npm install
+```
+
+Create a `.env` file inside the backend folder.
+
+Add the following configuration:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+```
+
+Replace the placeholder with your own MongoDB Atlas connection string. Do not upload your actual `.env` file or database credentials to GitHub.
+
+Start the backend server:
+
+```bash
+npm start
+```
+
+The backend server runs on:
+
+`http://localhost:5000`
+
+### Step 3: Frontend Setup
+
+Open a second terminal and navigate to the frontend folder:
+
+```bash
+cd frontend
+```
+
+Install the dependencies:
+
+```bash
+npm install
+```
+
+Start the frontend development server:
+
+```bash
+npm run dev
+```
+
+Open the URL displayed in the terminal, usually:
+
+`http://localhost:5173`
+
+## 8. API Endpoints
+
+The backend provides REST API endpoints to perform task operations.
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/tasks` | Retrieve all tasks |
+| POST | `/api/tasks` | Create a new task |
+| PUT | `/api/tasks/:id` | Update an existing task |
+| DELETE | `/api/tasks/:id` | Delete a task |
+
+### Task Data Fields
+
+| Field | Description |
+|---|---|
+| title | Name of the task |
+| description | Details about the task |
+| priority | Low, Medium, or High |
+| status | Pending, In Progress, or Completed |
+| dueDate | Task deadline |
+| createdAt | Task creation timestamp |
+| updatedAt | Last update timestamp |
+
+## 9. Validation and Error Handling
+
+TaskFlow includes validation to maintain correct task information.
+
+- Task title is required.
+- Task title must contain at least 2 characters.
+- Task title cannot exceed 100 characters.
+- Description cannot exceed 500 characters.
+- Priority must be Low, Medium, or High.
+- Status must be Pending, In Progress, or Completed.
+- Invalid task IDs are handled by the backend.
+- API errors are returned with appropriate messages.
+- Frontend displays error messages when requests fail.
+
+## 10. Testing
+
+Manual testing was performed to verify the major application functionalities.
+
+| Test Case | Expected Result | Result |
+|---|---|---|
+| Retrieve tasks (GET) | Existing tasks are displayed | Passed |
+| Create task (POST) | New task is created | Passed |
+| Update task (PUT) | Existing task is updated | Passed |
+| Delete task (DELETE) | Selected task is deleted | Passed |
+| Empty title validation | Invalid task is rejected | Passed |
+| Frontend production build | Build completes successfully | Passed |
+
+The frontend production build was checked using:
+
+```bash
+npm run build
+```
+
+Backend JavaScript syntax was checked using:
+
+```bash
+node --check server.js
+node --check routes/taskRoutes.js
+```
+
+## 11. AI Tool Usage – CodeZero
+
+CodeZero was used as an AI-assisted code review tool during the development of TaskFlow.
+
+### Activity 1: Complete Project Code Review
+
+- Reviewed the overall MERN stack project structure.
+- Examined frontend and backend implementation.
+- Identified possible improvements in validation, error handling, environment configuration, and CORS settings.
+
+### Activity 2: Backend Review
+
+- Reviewed API routes and task validation.
+- Examined task creation and update operations.
+- Applied improvements to input validation and error handling after reviewing the suggestions.
+
+### Activity 3: Frontend Review
+
+- Reviewed frontend error handling.
+- Improved error messages for failed API requests.
+- Added minimum title length validation.
+
+### Activity 4: Security and Configuration Review
+
+- Reviewed CORS configuration.
+- Checked environment variable configuration.
+- Ensured database credentials were not included in the public repository.
+
+### Independent Verification
+
+The suggested improvements were reviewed and tested independently.
+
+- Checked backend JavaScript syntax.
+- Successfully built the frontend.
+- Manually tested GET, POST, PUT, and DELETE operations.
+- Verified empty task title validation.
+- Committed and pushed the updated code to GitHub.
+
+## 12. Future Enhancements
+
+The following features can be added in future versions:
+
+- User registration and login.
+- Authentication and authorization.
+- Individual user task management.
+- Email and task deadline notifications.
+- Automated unit and integration testing.
+- Task analytics and productivity reports.
+
+## 13. Conclusion
+
+TaskFlow is a MERN stack-based task management application that provides essential features for organizing and tracking daily tasks. It demonstrates the implementation of CRUD operations, REST APIs, database integration, input validation, and frontend-backend communication.
+
+The project helped in understanding full-stack web development and practical application development using modern technologies.
+
+## 14. Author
+
+**Shrushti Jadhav**
+
+Computer Science and Design Engineering Student
+
+## 15. GitHub Repository
+
+[TaskFlow – Task Management System](https://github.com/Shrushtijadhav1/TaskFlow)
