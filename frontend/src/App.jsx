@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 
@@ -9,6 +10,14 @@ const emptyForm = {
   priority: "Medium",
   status: "Pending",
   dueDate: "",
+};
+
+const getErrorMessage = (error, fallback) => {
+  if (error instanceof TypeError) {
+    return "Unable to connect to the server. Please check your backend connection.";
+  }
+
+  return error.message || fallback;
 };
 
 function App() {
@@ -42,16 +51,17 @@ function App() {
   const loadTasks = async () => {
     try {
       setError("");
+
       const response = await fetch(API_URL);
 
       if (!response.ok) {
-        throw new Error("Could not load tasks. Check your backend.");
+        throw new Error("Could not load tasks. Please try again.");
       }
 
       const data = await response.json();
       setTasks(data);
     } catch (err) {
-      setError(err.message);
+      setError(getErrorMessage(err, "Unable to load tasks."));
     } finally {
       setLoading(false);
     }
@@ -89,6 +99,7 @@ function App() {
         body: JSON.stringify({
           ...form,
           title: form.title.trim(),
+          description: form.description.trim(),
           dueDate: form.dueDate || null,
         }),
       });
@@ -103,7 +114,7 @@ function App() {
       setForm(emptyForm);
       showMessage("Task added successfully!");
     } catch (err) {
-      setError(err.message);
+      setError(getErrorMessage(err, "Unable to add task."));
     } finally {
       setSaving(false);
     }
@@ -143,6 +154,7 @@ function App() {
         body: JSON.stringify({
           ...editForm,
           title: editForm.title.trim(),
+          description: editForm.description.trim(),
           dueDate: editForm.dueDate || null,
         }),
       });
@@ -160,7 +172,7 @@ function App() {
       setEditId(null);
       showMessage("Task updated successfully!");
     } catch (err) {
-      setError(err.message);
+      setError(getErrorMessage(err, "Unable to update task."));
     } finally {
       setSaving(false);
     }
@@ -188,7 +200,7 @@ function App() {
 
       showMessage("Task status updated!");
     } catch (err) {
-      setError(err.message);
+      setError(getErrorMessage(err, "Unable to update task status."));
     }
   };
 
@@ -218,7 +230,7 @@ function App() {
 
       showMessage("Task deleted successfully!");
     } catch (err) {
-      setError(err.message);
+      setError(getErrorMessage(err, "Unable to delete task."));
     }
   };
 
@@ -393,6 +405,7 @@ function App() {
                 value={form.title}
                 onChange={handleFormChange}
                 placeholder="What do you need to do?"
+                minLength="2"
                 maxLength="100"
                 required
               />
@@ -536,6 +549,7 @@ function App() {
                               title: e.target.value,
                             })
                           }
+                          minLength="2"
                           maxLength="100"
                           required
                         />

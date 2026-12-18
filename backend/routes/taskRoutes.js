@@ -1,8 +1,47 @@
+
 const express = require("express");
 const mongoose = require("mongoose");
 const router = express.Router();
 
 const Task = require("../models/Task");
+
+const allowedFields = [
+  "title",
+  "description",
+  "priority",
+  "status",
+  "dueDate",
+];
+
+const validateTaskData = (data) => {
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return "Invalid request data.";
+  }
+
+  const invalidField = Object.keys(data).find(
+    (field) => !allowedFields.includes(field)
+  );
+
+  if (invalidField) {
+    return `Invalid field: ${invalidField}.`;
+  }
+
+  if (
+    Object.prototype.hasOwnProperty.call(data, "title") &&
+    (typeof data.title !== "string" || data.title.trim().length < 2)
+  ) {
+    return "Task title must contain at least 2 characters.";
+  }
+
+  if (
+    Object.prototype.hasOwnProperty.call(data, "description") &&
+    (typeof data.description !== "string" || data.description.length > 500)
+  ) {
+    return "Description must be text and cannot exceed 500 characters.";
+  }
+
+  return null;
+};
 
 // GET: Fetch all tasks
 router.get("/", async (req, res) => {
@@ -17,6 +56,12 @@ router.get("/", async (req, res) => {
 // POST: Create a task
 router.post("/", async (req, res) => {
   try {
+    const validationError = validateTaskData(req.body);
+
+    if (validationError) {
+      return res.status(400).json({ message: validationError });
+    }
+
     const { title, description, priority, status, dueDate } = req.body;
 
     if (typeof title !== "string" || !title.trim()) {
@@ -27,7 +72,7 @@ router.post("/", async (req, res) => {
 
     const task = await Task.create({
       title: title.trim(),
-      description,
+      description: description ?? "",
       priority,
       status,
       dueDate: dueDate || null,
@@ -48,30 +93,13 @@ router.put("/:id", async (req, res) => {
       return res.status(400).json({ message: "Invalid task ID." });
     }
 
-    const allowedFields = [
-      "title",
-      "description",
-      "priority",
-      "status",
-      "dueDate",
-    ];
+    const validationError = validateTaskData(req.body);
 
-    const updates = {};
-
-    for (const field of allowedFields) {
-      if (Object.prototype.hasOwnProperty.call(req.body, field)) {
-        updates[field] = req.body[field];
-      }
+    if (validationError) {
+      return res.status(400).json({ message: validationError });
     }
 
-    if (
-      Object.prototype.hasOwnProperty.call(updates, "title") &&
-      (typeof updates.title !== "string" || !updates.title.trim())
-    ) {
-      return res.status(400).json({
-        message: "Task title cannot be empty.",
-      });
-    }
+    const updates = { ...req.body };
 
     if (typeof updates.title === "string") {
       updates.title = updates.title.trim();
