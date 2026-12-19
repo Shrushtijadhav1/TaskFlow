@@ -44,7 +44,7 @@ The application provides a dashboard to monitor task progress and helps users ma
 | CSS | User interface styling |
 | Vite | Frontend development and build tool |
 | Git and GitHub | Version control and project hosting |
-| CodeZero | AI-assisted development and code review |
+| Code0 | AI-assisted development and code review |
 
 ## 5. Project Architecture
 
@@ -256,15 +256,15 @@ node --check server.js
 node --check routes/taskRoutes.js
 ```
 
-## 11. AI Development Experience – CodeZero
+## 11. AI Development Experience – Code0
 
-CodeZero VS Code Extension was used during the development of TaskFlow as an AI-assisted development and code review tool.
+Code0 VS Code Extension was used during the development of TaskFlow as an AI-assisted development and code review tool.
 
 ### Activity 1: Understanding and Reviewing the Project
 
 **Task:** Review the complete MERN stack application.
 
-- Used CodeZero to review the frontend, backend, database integration, and project structure.
+- Used Code0 to review the frontend, backend, database integration, and project structure.
 - Examined the overall application architecture and implementation.
 - Identified areas that could be improved.
 
@@ -276,7 +276,7 @@ CodeZero VS Code Extension was used during the development of TaskFlow as an AI-
 
 **Task:** Review backend API routes and input validation.
 
-- Used CodeZero to identify possible improvements in task creation and update operations.
+- Used Code0 to identify possible improvements in task creation and update operations.
 - Reviewed validation for task titles and descriptions.
 - Examined error handling for invalid requests and task IDs.
 
@@ -288,7 +288,7 @@ CodeZero VS Code Extension was used during the development of TaskFlow as an AI-
 
 **Task:** Review frontend error handling.
 
-- Used CodeZero's review findings to identify improvements in frontend error messages.
+- Used Code0's review findings to identify improvements in frontend error messages.
 - Reviewed how the application handles failed API requests.
 - Considered validation and user experience improvements.
 
@@ -300,7 +300,7 @@ CodeZero VS Code Extension was used during the development of TaskFlow as an AI-
 
 **Task:** Review application configuration and security-related settings.
 
-- Used CodeZero to identify improvements in CORS configuration.
+- Used Code0 to identify improvements in CORS configuration.
 - Reviewed environment variable configuration.
 - Checked the handling of database credentials.
 
@@ -310,7 +310,7 @@ CodeZero VS Code Extension was used during the development of TaskFlow as an AI-
 
 ### Independent Verification and Learning
 
-CodeZero was used primarily for project understanding, code review, identifying issues, and suggesting improvements. The recommendations were independently reviewed before implementation.
+Code0 was used primarily for project understanding, code review, identifying issues, and suggesting improvements. The recommendations were independently reviewed before implementation.
 
 - Checked backend JavaScript syntax.
 - Successfully built the frontend.
