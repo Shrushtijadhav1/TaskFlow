@@ -14,7 +14,7 @@ The application provides a dashboard to monitor task progress and helps users ma
 - To provide CRUD operations for managing tasks.
 - To organize tasks according to priority and status.
 - To track pending, completed, and overdue tasks.
-- To store task information securely in a MongoDB database.
+- To store task information in a MongoDB database.
 - To implement input validation and error handling.
 
 ## 3. Features
@@ -44,7 +44,7 @@ The application provides a dashboard to monitor task progress and helps users ma
 | CSS | User interface styling |
 | Vite | Frontend development and build tool |
 | Git and GitHub | Version control and project hosting |
-| CodeZero | AI-assisted code review |
+| CodeZero | AI-assisted development and code review |
 
 ## 5. Project Architecture
 
@@ -66,7 +66,6 @@ TaskFlow/
 │   ├── routes/
 │   │   └── taskRoutes.js
 │   ├── server.js
-│   ├── .env
 │   ├── .env.example
 │   └── package.json
 │
@@ -90,7 +89,7 @@ TaskFlow/
 
 ### Dashboard
 
-Displays the task statistics, including total tasks, pending tasks, in-progress tasks, completed tasks, and overdue tasks.
+Displays task statistics, including total tasks, pending tasks, in-progress tasks, completed tasks, and overdue tasks.
 
 ![Dashboard](screenshots/Dashboard.png)
 
@@ -149,7 +148,7 @@ Install the dependencies:
 npm install
 ```
 
-Create a `.env` file inside the backend folder.
+Create a `.env` file inside the backend folder using `.env.example` as a reference.
 
 Add the following configuration:
 
@@ -158,7 +157,7 @@ PORT=5000
 MONGO_URI=your_mongodb_connection_string
 ```
 
-Replace the placeholder with your own MongoDB Atlas connection string. Do not upload your actual `.env` file or database credentials to GitHub.
+Replace the placeholder with your own MongoDB Atlas connection string. Never upload your actual `.env` file or database credentials to GitHub.
 
 Start the backend server:
 
@@ -257,37 +256,61 @@ node --check server.js
 node --check routes/taskRoutes.js
 ```
 
-## 11. AI Tool Usage – CodeZero
+## 11. AI Development Experience – CodeZero
 
-CodeZero was used as an AI-assisted code review tool during the development of TaskFlow.
+CodeZero VS Code Extension was used during the development of TaskFlow as an AI-assisted development and code review tool.
 
-### Activity 1: Complete Project Code Review
+### Activity 1: Understanding and Reviewing the Project
 
-- Reviewed the overall MERN stack project structure.
-- Examined frontend and backend implementation.
-- Identified possible improvements in validation, error handling, environment configuration, and CORS settings.
+**Task:** Review the complete MERN stack application.
 
-### Activity 2: Backend Review
+- Used CodeZero to review the frontend, backend, database integration, and project structure.
+- Examined the overall application architecture and implementation.
+- Identified areas that could be improved.
 
-- Reviewed API routes and task validation.
-- Examined task creation and update operations.
-- Applied improvements to input validation and error handling after reviewing the suggestions.
+**Independent Verification:** Manually reviewed the existing project files and checked application functionality.
 
-### Activity 3: Frontend Review
+**Outcome:** Understood the project's strengths and identified areas requiring improvement.
 
-- Reviewed frontend error handling.
-- Improved error messages for failed API requests.
-- Added minimum title length validation.
+### Activity 2: Backend Validation and API Review
 
-### Activity 4: Security and Configuration Review
+**Task:** Review backend API routes and input validation.
 
-- Reviewed CORS configuration.
-- Checked environment variable configuration.
-- Ensured database credentials were not included in the public repository.
+- Used CodeZero to identify possible improvements in task creation and update operations.
+- Reviewed validation for task titles and descriptions.
+- Examined error handling for invalid requests and task IDs.
 
-### Independent Verification
+**Independent Verification:** Updated the backend route implementation and checked JavaScript syntax. Manually tested GET, POST, PUT, DELETE, and invalid-title requests.
 
-The suggested improvements were reviewed and tested independently.
+**Outcome:** Improved backend validation and verified the major API operations.
+
+### Activity 3: Frontend Error Handling and User Experience
+
+**Task:** Review frontend error handling.
+
+- Used CodeZero's review findings to identify improvements in frontend error messages.
+- Reviewed how the application handles failed API requests.
+- Considered validation and user experience improvements.
+
+**Independent Verification:** Updated the React application and successfully ran the production build.
+
+**Outcome:** Improved frontend error handling and verified that the application builds successfully.
+
+### Activity 4: Security and Environment Configuration Review
+
+**Task:** Review application configuration and security-related settings.
+
+- Used CodeZero to identify improvements in CORS configuration.
+- Reviewed environment variable configuration.
+- Checked the handling of database credentials.
+
+**Independent Verification:** Updated the backend CORS configuration and verified that the actual `.env` file remained excluded from Git tracking.
+
+**Outcome:** Improved configuration practices and protected private database credentials.
+
+### Independent Verification and Learning
+
+CodeZero was used primarily for project understanding, code review, identifying issues, and suggesting improvements. The recommendations were independently reviewed before implementation.
 
 - Checked backend JavaScript syntax.
 - Successfully built the frontend.
